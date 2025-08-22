@@ -1,0 +1,39 @@
+
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+  <label>
+    Name:
+    <input formControlName="name" />
+  </label>
+  <div *ngIf="myForm.get('name')?.invalid && myForm.get('name')?.touched">
+    Name is required.
+  </div>
+
+  <label>
+    Email:
+    <input formControlName="email" />
+  </label>
+  <div *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched">
+    Enter a valid email.
+  </div>
+
+  <label>
+    Age:
+    <input type="number" formControlName="age" />
+  </label>
+  <div *ngIf="myForm.get('age')?.invalid && myForm.get('age')?.touched">
+    Age must be at least 18.
+  </div>
+
+  <button type="submit" [disabled]="myForm.invalid">Submit</button>
+</form>
+
+<pre>{{ myForm.value | json }}</pre>
+
+
+
+
+
+
+
+<router-outlet></router-outlet>

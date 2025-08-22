@@ -1,0 +1,100 @@
+
+
+
+
+// example of reactive form in angular
+
+// Here’s a complete and clean example of how to use a reactive form in Angular, including component code, HTML, and module setup.
+
+// ✅ Step-by-step: Reactive Form Example in Angular
+
+// 1. Import ReactiveFormsModule in your Module
+// Edit app.module.ts:
+
+// import { NgModule } from '@angular/core';
+// import { BrowserModule } from '@angular/platform-browser';
+// import { ReactiveFormsModule } from '@angular/forms'; // <-- Import this
+
+// import { AppComponent } from './app.component';
+
+// @NgModule({
+//   declarations: [AppComponent],
+//   imports: [
+//     BrowserModule,
+//     ReactiveFormsModule // <-- Add this
+//   ],
+//   bootstrap: [AppComponent],
+// })
+// export class AppModule {}
+
+// 2. Create Form in the Component
+// app.component.ts:
+
+// import { Component } from '@angular/core';
+// import { FormGroup, FormControl, Validators } from '@angular/forms';
+
+// @Component({
+//   selector: 'app-root',
+//   templateUrl: './app.component.html',
+// })
+// export class AppComponent {
+//   // Create the form group
+//   myForm = new FormGroup({
+//     name: new FormControl('', [Validators.required]),
+//     email: new FormControl('', [Validators.required, Validators.email]),
+//     age: new FormControl('', [Validators.min(18)]),
+//   });
+
+//   // Submit handler
+//   onSubmit() {
+//     if (this.myForm.valid) {
+//       console.log('Form Submitted:', this.myForm.value);
+//     } else {
+//       console.log('Form Invalid');
+//     }
+//   }
+// }
+
+// 3. Form Template in HTML
+// app.component.html:
+
+// <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+//   <label>
+//     Name:
+//     <input formControlName="name" />
+//   </label>
+//   <div *ngIf="myForm.get('name')?.invalid && myForm.get('name')?.touched">
+//     Name is required.
+//   </div>
+
+//   <label>
+//     Email:
+//     <input formControlName="email" />
+//   </label>
+//   <div *ngIf="myForm.get('email')?.invalid && myForm.get('email')?.touched">
+//     Enter a valid email.
+//   </div>
+
+//   <label>
+//     Age:
+//     <input type="number" formControlName="age" />
+//   </label>
+//   <div *ngIf="myForm.get('age')?.invalid && myForm.get('age')?.touched">
+//     Age must be at least 18.
+//   </div>
+
+//   <button type="submit" [disabled]="myForm.invalid">Submit</button>
+// </form>
+
+// <pre>{{ myForm.value | json }}</pre>
+
+// ✅ Summary
+// 	•	ReactiveFormsModule must be imported.
+// 	•	Use FormGroup and FormControl to define your form in TypeScript.
+// 	•	Bind the form in your template using [formGroup].
+// 	•	Use formControlName to connect inputs to controls.
+// 	•	Use validation and *ngIf to show error messages.
+
+// Let me know if you'd like an example with nested groups, arrays, or dynamic fields!
+
+
